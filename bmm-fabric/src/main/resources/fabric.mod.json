@@ -22,7 +22,9 @@
       }
     ]
   },
-  "mixins": [],
+  "mixins": [
+    "bmmarker.mixins.json"
+  ],
 
   "custom": {
     "modmenu": {
