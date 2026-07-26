@@ -1,5 +1,7 @@
 plugins {
-    id("net.fabricmc.fabric-loom")
+    // "net.fabricmc.fabric-loom" is the no-remap plugin, for the deobfuscated 26.x.
+    // 1.20.1 is obfuscated and needs the remapping variant.
+    id("net.fabricmc.fabric-loom-remap")
     id("io.github.dexman545.outlet")
 }
 
@@ -26,30 +28,31 @@ dependencies {
     // Fabric configuration
     //
     minecraft("com.mojang:minecraft:$gameVersion")
+    mappings(loom.officialMojangMappings())
 //    println("FabricLoader: " + outlet.loaderVersion() + " " + outlet.fapiVersion())
 //    modImplementation("net.fabricmc:fabric-loader:${outlet.loaderVersion()}")
 //    modImplementation("net.fabricmc.fabric-api:fabric-api:${outlet.fapiVersion()}")
-    implementation("net.fabricmc:fabric-loader:0.19.3")
-    implementation("net.fabricmc.fabric-api:fabric-api:0.154.2+26.2")
+    modImplementation("net.fabricmc:fabric-loader:0.16.14")
+    modImplementation("net.fabricmc.fabric-api:fabric-api:0.92.11+1.20.1")
 
     //
     // Kotlin libraries
     //
     val flkVersion = outlet.latestModrinthModVersion("fabric-language-kotlin", outlet.mcVersions())
-    implementation("net.fabricmc:fabric-language-kotlin:$flkVersion")
+    modImplementation("net.fabricmc:fabric-language-kotlin:$flkVersion")
     implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.+")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.+")
-    implementation(include("net.kyori:adventure-platform-fabric:${properties["adventureVersion"]}")!!)
+    modImplementation(include("net.kyori:adventure-platform-fabric:${properties["adventureVersion"]}")!!)
 
     //
     // Silk configuration (optional)
     //
     val silkVersion = properties["silkVersion"] as String
     println("Silk: $silkVersion")
-    implementation("net.silkmc:silk-core:$silkVersion")
-    implementation("net.silkmc:silk-commands:$silkVersion")
-    implementation("net.silkmc:silk-nbt:$silkVersion")
-    implementation("net.silkmc:silk-network:$silkVersion")
+    modImplementation("net.silkmc:silk-core:$silkVersion")
+    modImplementation("net.silkmc:silk-commands:$silkVersion")
+    modImplementation("net.silkmc:silk-nbt:$silkVersion")
+    modImplementation("net.silkmc:silk-network:$silkVersion")
 
 
     //
@@ -57,7 +60,9 @@ dependencies {
     //
     val usePermissions = properties["usePermissions"] as String == "true"
     if (usePermissions) {
-        implementation(include("me.lucko:fabric-permissions-api:0.7.0")!!)
+        // 0.4.0+ declare a "minecraft" dependency (>=1.21.6 / >=1.21.11 / >=26.1) and would
+        // refuse to load on 1.20.1. 0.3.1 has no such constraint.
+        modImplementation(include("me.lucko:fabric-permissions-api:0.3.1")!!)
     }
 
     //

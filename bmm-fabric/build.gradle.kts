@@ -6,7 +6,8 @@ plugins {
 }
 
 dependencies {
-    implementation(include(project(":bmm-core"))!!)
+    // "namedElements" so the nested bmm-core is the mojmap variant loom can remap
+    implementation(include(project(":bmm-core", configuration = "namedElements"))!!)
 }
 
 sourceSets {

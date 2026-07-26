@@ -8,6 +8,7 @@ pluginManagement {
     }
 }
 
-include("bmm-paper")
+// only the fabric side is backported to 1.20.1
+//include("bmm-paper")
 include("bmm-core")
 include("bmm-fabric")
